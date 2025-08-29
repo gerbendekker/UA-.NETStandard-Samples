@@ -29,6 +29,8 @@
 
 using System;
 using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using Opc.Ua;
 using Opc.Ua.Client;
@@ -205,6 +207,75 @@ namespace Quickstarts.SimpleEvents.Client
         }
         #endregion
 
+        /// <summary>
+        /// Tells the server to refresh all conditions being monitored by the subscription.
+        /// </summary>
+        /// <remarks>
+        /// Recommendation: Activate diagnostics "Requests of a remote OPC UA client failed"
+        /// When the OPC UA server cannot allocate sufficient memory, it is not possible to generate OPC
+        /// UA alarms in this state; message loss for OPC UA clients may occur. 
+        /// Therefore, you should activate the diagnostics "Requests of a remote OPC UA client failed" to
+        /// diagnose this state (Properties of the CPU > OPC UA > Server > Diagnostics). 
+        /// In addition, you should also activate the option "Summarize diagnostics in case of high
+        /// message volume".
+        /// As soon as sufficient memory is available again, OPC UA clients should call the ConditionRefresh
+        /// method to receive the current state of the alarm system.
+        /// https://support.industry.siemens.com/dl/files/925/59192925/att_901175/v3/s71500_communication_function_manual_en-US_en-US.pdf#page=329&zoom=100,0,1
+        /// https://support.industry.siemens.com/dl/files/925/59192925/att_901175/v3/s71500_communication_function_manual_en-US_en-US.pdf#page=341&zoom=100,0,1
+        /// </remarks>
+        public async Task<bool> ConditionRefreshAsync(CancellationToken ct = default)
+        {
+            VerifySubscriptionState(true);
+
+            var methodsToCall = new CallMethodRequestCollection
+            {
+                new CallMethodRequest
+                {
+                    ObjectId = ObjectTypeIds.ConditionType,
+                    MethodId = MethodIds.ConditionType_ConditionRefresh,
+                    InputArguments = new VariantCollection { new Variant(m_subscription.Id) }
+                }
+            };
+
+            try
+            {
+                await m_session.CallAsync(null, methodsToCall, ct).ConfigureAwait(false);
+                return true;
+            }
+            catch (ServiceResultException)
+            {
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// Throws an exception if the subscription is not in the correct state.
+        /// </summary>
+        /// <exception cref="ServiceResultException"></exception>
+        private void VerifySubscriptionState(bool created)
+        {
+            if (created && m_subscription.Id == 0)
+            {
+                throw new ServiceResultException(
+                    StatusCodes.BadInvalidState,
+                    "Subscription has not been created.");
+            }
+
+            if (!created && m_subscription.Id != 0)
+            {
+                throw new ServiceResultException(
+                    StatusCodes.BadInvalidState,
+                    "Subscription has already been created.");
+            }
+
+            if (!created && m_session is null) // Occurs only on Create() and CreateAsync()
+            {
+                throw new ServiceResultException(
+                    StatusCodes.BadInvalidState,
+                    "Subscription has not been assigned to a Session");
+            }
+        }
+
         #region Private Methods
         /// <summary>
         /// Creates the subscription.
@@ -229,9 +300,11 @@ namespace Quickstarts.SimpleEvents.Client
             m_eventTypeMappings = new Dictionary<NodeId, NodeId>();
 
             NodeId knownEventId = ExpandedNodeId.ToNodeId(ObjectTypeIds.SimaticAlarmConditionType, m_session.NamespaceUris);
+            //NodeId knownEventId2 = ExpandedNodeId.ToNodeId(DataTypeIds.SimaticAssociatedAlarmValue, m_session.NamespaceUris);
 
             m_knownEventTypes = new Dictionary<NodeId, Type>();
             m_knownEventTypes.Add(knownEventId, typeof(SimaticAlarmConditionState));
+            //m_knownEventTypes.Add(knownEventId2, typeof(SimaticAssociatedAlarmValue));
 
             TypeDeclaration type = new TypeDeclaration();
             type.NodeId = ExpandedNodeId.ToNodeId(ObjectTypeIds.SimaticAlarmConditionType, m_session.NamespaceUris);
@@ -313,6 +386,19 @@ namespace Quickstarts.SimpleEvents.Client
                     m_knownEventTypes,
                     m_eventTypeMappings) as SimaticAlarmConditionState;
 
+                //HACK: SimaticAssociatedAlarmValue still unclear and need to move on for now
+                // this is very awkward when something changes in the model of SimaticAlarmConditionState
+                status.AssociatedValue01 = notification.EventFields[104].Value.ToString().Trim('{').Trim('}');
+                status.AssociatedValue02 = notification.EventFields[105].Value.ToString().Trim('{').Trim('}');
+                status.AssociatedValue03 = notification.EventFields[106].Value.ToString().Trim('{').Trim('}');
+                status.AssociatedValue04 = notification.EventFields[107].Value.ToString().Trim('{').Trim('}');
+                status.AssociatedValue05 = notification.EventFields[108].Value.ToString().Trim('{').Trim('}');
+                status.AssociatedValue06 = notification.EventFields[109].Value.ToString().Trim('{').Trim('}');
+                status.AssociatedValue07 = notification.EventFields[110].Value.ToString().Trim('{').Trim('}');
+                status.AssociatedValue08 = notification.EventFields[111].Value.ToString().Trim('{').Trim('}');
+                status.AssociatedValue09 = notification.EventFields[112].Value.ToString().Trim('{').Trim('}');
+                status.AssociatedValue10 = notification.EventFields[113].Value.ToString().Trim('{').Trim('}');
+
                 if (e == null)
                 {
                     return;
@@ -359,7 +445,9 @@ namespace Quickstarts.SimpleEvents.Client
                     AdditionalText07 = status.AdditionalText07?.Value.Text,
                     AdditionalText08 = status.AdditionalText08?.Value.Text,
                     AdditionalText09 = status.AdditionalText09?.Value.Text,
-                    AdditionalValue01 = notification.EventFields[104].Value,
+                    //AdditionalValue01 = status.AssociatedValue01?.Value,
+                    AdditionalValue01b = notification.EventFields[104].Value,
+                    AdditionalValue01c = notification.EventFields[104].Value.ToString(),
                     AdditionalValue02 = notification.EventFields[105].Value,
                     AdditionalValue03 = notification.EventFields[106].Value,
                     AdditionalValue04 = notification.EventFields[107].Value,
@@ -374,6 +462,16 @@ namespace Quickstarts.SimpleEvents.Client
                     InfoText = status.InfoText?.Value,
                     ProducerId = status.ProducerId?.Value,
                 };
+
+                if (viewAll.AdditionalValue01c != null)
+                {
+                    string test = viewAll.AdditionalValue01c.ToString();
+                }
+
+                //if (viewAll.AdditionalValue01 != null)
+                //{
+                //    object test = viewAll.AdditionalValue01.Body.ToString();
+                //}
 
                 ListViewItem item = new ListViewItem(String.Empty);
 

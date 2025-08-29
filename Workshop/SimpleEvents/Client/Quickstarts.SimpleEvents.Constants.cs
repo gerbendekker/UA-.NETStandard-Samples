@@ -65,6 +65,7 @@ namespace Quickstarts.SimpleEvents
     public static partial class ObjectTypeIds
     {
         public static readonly ExpandedNodeId SimaticAlarmConditionType = new ExpandedNodeId(ObjectTypes.SimaticAlarmConditionType, Namespaces.SiemensEvents);
+        public static readonly NodeId ConditionType = new NodeId(Opc.Ua.ObjectTypes.ConditionType);
     }
 
 

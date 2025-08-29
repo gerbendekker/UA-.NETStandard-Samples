@@ -17,16 +17,16 @@ namespace Quickstarts.SimpleEvents
         private PropertyState<LocalizedText> _additionalText08;
         private PropertyState<LocalizedText> _additionalText09;
 
-        private PropertyState<SimaticAssociatedAlarmValue> _associatedValue01;
-        private PropertyState<SimaticAssociatedAlarmValue> _associatedValue02;
-        private PropertyState<SimaticAssociatedAlarmValue> _associatedValue03;
-        private PropertyState<SimaticAssociatedAlarmValue> _associatedValue04;
-        private PropertyState<SimaticAssociatedAlarmValue> _associatedValue05;
-        private PropertyState<SimaticAssociatedAlarmValue> _associatedValue06;
-        private PropertyState<SimaticAssociatedAlarmValue> _associatedValue07;
-        private PropertyState<SimaticAssociatedAlarmValue> _associatedValue08;
-        private PropertyState<SimaticAssociatedAlarmValue> _associatedValue09;
-        private PropertyState<SimaticAssociatedAlarmValue> _associatedValue10;
+        //private PropertyState<SimaticAssociatedAlarmValue> _associatedValue01;
+        //private PropertyState<SimaticAssociatedAlarmValue> _associatedValue02;
+        //private PropertyState<SimaticAssociatedAlarmValue> _associatedValue03;
+        //private PropertyState<SimaticAssociatedAlarmValue> _associatedValue04;
+        //private PropertyState<SimaticAssociatedAlarmValue> _associatedValue05;
+        //private PropertyState<SimaticAssociatedAlarmValue> _associatedValue06;
+        //private PropertyState<SimaticAssociatedAlarmValue> _associatedValue07;
+        //private PropertyState<SimaticAssociatedAlarmValue> _associatedValue08;
+        //private PropertyState<SimaticAssociatedAlarmValue> _associatedValue09;
+        //private PropertyState<SimaticAssociatedAlarmValue> _associatedValue10;
 
         private PropertyState<LocalizedText> _infoText;
         private PropertyState<ushort> _id;
@@ -195,165 +195,176 @@ namespace Quickstarts.SimpleEvents
             }
         }
 
-        public PropertyState<SimaticAssociatedAlarmValue> AssociatedValue01
-        {
-            get
-            {
-                return _associatedValue01;
-            }
-            set
-            {
-                if (!Object.ReferenceEquals(_associatedValue01, value))
-                {
-                    ChangeMasks |= NodeStateChangeMasks.Children;
-                }
-                _associatedValue01 = value;
-            }
-        }
+        public string AssociatedValue01 { get; set; }
+        public string AssociatedValue02 { get; set; }
+        public string AssociatedValue03 { get; set; }
+        public string AssociatedValue04 { get; set; }
+        public string AssociatedValue05 { get; set; }
+        public string AssociatedValue06 { get; set; }
+        public string AssociatedValue07 { get; set; }
+        public string AssociatedValue08 { get; set; }
+        public string AssociatedValue09 { get; set; }
+        public string AssociatedValue10 { get; set; }
 
-        public PropertyState<SimaticAssociatedAlarmValue> AssociatedValue02
-        {
-            get
-            {
-                return _associatedValue02;
-            }
-            set
-            {
-                if (!Object.ReferenceEquals(_associatedValue02, value))
-                {
-                    ChangeMasks |= NodeStateChangeMasks.Children;
-                }
-                _associatedValue02 = value;
-            }
-        }
+        //public PropertyState<SimaticAssociatedAlarmValue> AssociatedValue01
+        //{
+        //    get
+        //    {
+        //        return _associatedValue01;
+        //    }
+        //    set
+        //    {
+        //        if (!Object.ReferenceEquals(_associatedValue01, value))
+        //        {
+        //            ChangeMasks |= NodeStateChangeMasks.Children;
+        //        }
+        //        _associatedValue01 = value;
+        //    }
+        //}
 
-        public PropertyState<SimaticAssociatedAlarmValue> AssociatedValue03
-        {
-            get
-            {
-                return _associatedValue03;
-            }
-            set
-            {
-                if (!Object.ReferenceEquals(_associatedValue03, value))
-                {
-                    ChangeMasks |= NodeStateChangeMasks.Children;
-                }
-                _associatedValue03 = value;
-            }
-        }
+        //public PropertyState<SimaticAssociatedAlarmValue> AssociatedValue02
+        //{
+        //    get
+        //    {
+        //        return _associatedValue02;
+        //    }
+        //    set
+        //    {
+        //        if (!Object.ReferenceEquals(_associatedValue02, value))
+        //        {
+        //            ChangeMasks |= NodeStateChangeMasks.Children;
+        //        }
+        //        _associatedValue02 = value;
+        //    }
+        //}
 
-        public PropertyState<SimaticAssociatedAlarmValue> AssociatedValue04
-        {
-            get
-            {
-                return _associatedValue04;
-            }
-            set
-            {
-                if (!Object.ReferenceEquals(_associatedValue04, value))
-                {
-                    ChangeMasks |= NodeStateChangeMasks.Children;
-                }
-                _associatedValue04 = value;
-            }
-        }
+        //public PropertyState<SimaticAssociatedAlarmValue> AssociatedValue03
+        //{
+        //    get
+        //    {
+        //        return _associatedValue03;
+        //    }
+        //    set
+        //    {
+        //        if (!Object.ReferenceEquals(_associatedValue03, value))
+        //        {
+        //            ChangeMasks |= NodeStateChangeMasks.Children;
+        //        }
+        //        _associatedValue03 = value;
+        //    }
+        //}
 
-        public PropertyState<SimaticAssociatedAlarmValue> AssociatedValue05
-        {
-            get
-            {
-                return _associatedValue05;
-            }
-            set
-            {
-                if (!Object.ReferenceEquals(_associatedValue05, value))
-                {
-                    ChangeMasks |= NodeStateChangeMasks.Children;
-                }
-                _associatedValue05 = value;
-            }
-        }
+        //public PropertyState<SimaticAssociatedAlarmValue> AssociatedValue04
+        //{
+        //    get
+        //    {
+        //        return _associatedValue04;
+        //    }
+        //    set
+        //    {
+        //        if (!Object.ReferenceEquals(_associatedValue04, value))
+        //        {
+        //            ChangeMasks |= NodeStateChangeMasks.Children;
+        //        }
+        //        _associatedValue04 = value;
+        //    }
+        //}
 
-        public PropertyState<SimaticAssociatedAlarmValue> AssociatedValue06
-        {
-            get
-            {
-                return _associatedValue06;
-            }
-            set
-            {
-                if (!Object.ReferenceEquals(_associatedValue06, value))
-                {
-                    ChangeMasks |= NodeStateChangeMasks.Children;
-                }
-                _associatedValue06 = value;
-            }
-        }
+        //public PropertyState<SimaticAssociatedAlarmValue> AssociatedValue05
+        //{
+        //    get
+        //    {
+        //        return _associatedValue05;
+        //    }
+        //    set
+        //    {
+        //        if (!Object.ReferenceEquals(_associatedValue05, value))
+        //        {
+        //            ChangeMasks |= NodeStateChangeMasks.Children;
+        //        }
+        //        _associatedValue05 = value;
+        //    }
+        //}
 
-        public PropertyState<SimaticAssociatedAlarmValue> AssociatedValue07
-        {
-            get
-            {
-                return _associatedValue07;
-            }
-            set
-            {
-                if (!Object.ReferenceEquals(_associatedValue07, value))
-                {
-                    ChangeMasks |= NodeStateChangeMasks.Children;
-                }
-                _associatedValue07 = value;
-            }
-        }
+        //public PropertyState<SimaticAssociatedAlarmValue> AssociatedValue06
+        //{
+        //    get
+        //    {
+        //        return _associatedValue06;
+        //    }
+        //    set
+        //    {
+        //        if (!Object.ReferenceEquals(_associatedValue06, value))
+        //        {
+        //            ChangeMasks |= NodeStateChangeMasks.Children;
+        //        }
+        //        _associatedValue06 = value;
+        //    }
+        //}
 
-        public PropertyState<SimaticAssociatedAlarmValue> AssociatedValue08
-        {
-            get
-            {
-                return _associatedValue08;
-            }
-            set
-            {
-                if (!Object.ReferenceEquals(_associatedValue08, value))
-                {
-                    ChangeMasks |= NodeStateChangeMasks.Children;
-                }
-                _associatedValue08 = value;
-            }
-        }
+        //public PropertyState<SimaticAssociatedAlarmValue> AssociatedValue07
+        //{
+        //    get
+        //    {
+        //        return _associatedValue07;
+        //    }
+        //    set
+        //    {
+        //        if (!Object.ReferenceEquals(_associatedValue07, value))
+        //        {
+        //            ChangeMasks |= NodeStateChangeMasks.Children;
+        //        }
+        //        _associatedValue07 = value;
+        //    }
+        //}
 
-        public PropertyState<SimaticAssociatedAlarmValue> AssociatedValue09
-        {
-            get
-            {
-                return _associatedValue09;
-            }
-            set
-            {
-                if (!Object.ReferenceEquals(_associatedValue09, value))
-                {
-                    ChangeMasks |= NodeStateChangeMasks.Children;
-                }
-                _associatedValue09 = value;
-            }
-        }
+        //public PropertyState<SimaticAssociatedAlarmValue> AssociatedValue08
+        //{
+        //    get
+        //    {
+        //        return _associatedValue08;
+        //    }
+        //    set
+        //    {
+        //        if (!Object.ReferenceEquals(_associatedValue08, value))
+        //        {
+        //            ChangeMasks |= NodeStateChangeMasks.Children;
+        //        }
+        //        _associatedValue08 = value;
+        //    }
+        //}
 
-        public PropertyState<SimaticAssociatedAlarmValue> AssociatedValue10
-        {
-            get
-            {
-                return _associatedValue10;
-            }
-            set
-            {
-                if (!Object.ReferenceEquals(_associatedValue10, value))
-                {
-                    ChangeMasks |= NodeStateChangeMasks.Children;
-                }
-                _associatedValue10 = value;
-            }
-        }
+        //public PropertyState<SimaticAssociatedAlarmValue> AssociatedValue09
+        //{
+        //    get
+        //    {
+        //        return _associatedValue09;
+        //    }
+        //    set
+        //    {
+        //        if (!Object.ReferenceEquals(_associatedValue09, value))
+        //        {
+        //            ChangeMasks |= NodeStateChangeMasks.Children;
+        //        }
+        //        _associatedValue09 = value;
+        //    }
+        //}
+
+        //public PropertyState<SimaticAssociatedAlarmValue> AssociatedValue10
+        //{
+        //    get
+        //    {
+        //        return _associatedValue10;
+        //    }
+        //    set
+        //    {
+        //        if (!Object.ReferenceEquals(_associatedValue10, value))
+        //        {
+        //            ChangeMasks |= NodeStateChangeMasks.Children;
+        //        }
+        //        _associatedValue10 = value;
+        //    }
+        //}
 
         public PropertyState<ushort> DisplayClass
         {
@@ -494,46 +505,46 @@ namespace Quickstarts.SimpleEvents
             {
                 children.Add(_additionalText09);
             }
-            if (_associatedValue01 != null)
-            {
-                children.Add(_associatedValue01);
-            }
-            if (_associatedValue02 != null)
-            {
-                children.Add(_associatedValue02);
-            }
-            if (_associatedValue03 != null)
-            {
-                children.Add(_associatedValue03);
-            }
-            if (_associatedValue04 != null)
-            {
-                children.Add(_associatedValue04);
-            }
-            if (_associatedValue05 != null)
-            {
-                children.Add(_associatedValue05);
-            }
-            if (_associatedValue06 != null)
-            {
-                children.Add(_associatedValue06);
-            }
-            if (_associatedValue07 != null)
-            {
-                children.Add(_associatedValue07);
-            }
-            if (_associatedValue08 != null)
-            {
-                children.Add(_associatedValue08);
-            }
-            if (_associatedValue09 != null)
-            {
-                children.Add(_associatedValue09);
-            }
-            if (_associatedValue10 != null)
-            {
-                children.Add(_associatedValue10);
-            }
+            //if (_associatedValue01 != null)
+            //{
+            //    children.Add(_associatedValue01);
+            //}
+            //if (_associatedValue02 != null)
+            //{
+            //    children.Add(_associatedValue02);
+            //}
+            //if (_associatedValue03 != null)
+            //{
+            //    children.Add(_associatedValue03);
+            //}
+            //if (_associatedValue04 != null)
+            //{
+            //    children.Add(_associatedValue04);
+            //}
+            //if (_associatedValue05 != null)
+            //{
+            //    children.Add(_associatedValue05);
+            //}
+            //if (_associatedValue06 != null)
+            //{
+            //    children.Add(_associatedValue06);
+            //}
+            //if (_associatedValue07 != null)
+            //{
+            //    children.Add(_associatedValue07);
+            //}
+            //if (_associatedValue08 != null)
+            //{
+            //    children.Add(_associatedValue08);
+            //}
+            //if (_associatedValue09 != null)
+            //{
+            //    children.Add(_associatedValue09);
+            //}
+            //if (_associatedValue10 != null)
+            //{
+            //    children.Add(_associatedValue10);
+            //}
             if (_displayClass != null)
             {
                 children.Add(_displayClass);
@@ -749,196 +760,196 @@ namespace Quickstarts.SimpleEvents
                     instance = AdditionalText09;
                     break;
                 }
-                case Quickstarts.SimpleEvents.BrowseNames.AssociatedValue01:
-                {
-                    if (createOrReplace)
-                    {
-                        if (AssociatedValue01 == null)
-                        {
-                            if (replacement == null)
-                            {
-                                AssociatedValue01 = new PropertyState<SimaticAssociatedAlarmValue>(this);
-                            }
-                            else
-                            {
-                                AssociatedValue01 = (PropertyState<SimaticAssociatedAlarmValue>)replacement;
-                            }
-                        }
-                    }
-                    instance = AssociatedValue01;
-                    break;
-                }
-                case Quickstarts.SimpleEvents.BrowseNames.AssociatedValue02:
-                {
-                    if (createOrReplace)
-                    {
-                        if (AssociatedValue02 == null)
-                        {
-                            if (replacement == null)
-                            {
-                                AssociatedValue02 = new PropertyState<SimaticAssociatedAlarmValue>(this);
-                            }
-                            else
-                            {
-                                AssociatedValue02 = (PropertyState<SimaticAssociatedAlarmValue>)replacement;
-                            }
-                        }
-                    }
-                    instance = AssociatedValue02;
-                    break;
-                }
-                case Quickstarts.SimpleEvents.BrowseNames.AssociatedValue03:
-                {
-                    if (createOrReplace)
-                    {
-                        if (AssociatedValue03 == null)
-                        {
-                            if (replacement == null)
-                            {
-                                AssociatedValue03 = new PropertyState<SimaticAssociatedAlarmValue>(this);
-                            }
-                            else
-                            {
-                                AssociatedValue03 = (PropertyState<SimaticAssociatedAlarmValue>)replacement;
-                            }
-                        }
-                    }
-                    instance = AssociatedValue03;
-                    break;
-                }
-                case Quickstarts.SimpleEvents.BrowseNames.AssociatedValue04:
-                {
-                    if (createOrReplace)
-                    {
-                        if (AssociatedValue04 == null)
-                        {
-                            if (replacement == null)
-                            {
-                                AssociatedValue04 = new PropertyState<SimaticAssociatedAlarmValue>(this);
-                            }
-                            else
-                            {
-                                AssociatedValue04 = (PropertyState<SimaticAssociatedAlarmValue>)replacement;
-                            }
-                        }
-                    }
-                    instance = AssociatedValue04;
-                    break;
-                }
-                case Quickstarts.SimpleEvents.BrowseNames.AssociatedValue05:
-                {
-                    if (createOrReplace)
-                    {
-                        if (AssociatedValue05 == null)
-                        {
-                            if (replacement == null)
-                            {
-                                AssociatedValue05 = new PropertyState<SimaticAssociatedAlarmValue>(this);
-                            }
-                            else
-                            {
-                                AssociatedValue05 = (PropertyState<SimaticAssociatedAlarmValue>)replacement;
-                            }
-                        }
-                    }
-                    instance = AssociatedValue05;
-                    break;
-                }
-                case Quickstarts.SimpleEvents.BrowseNames.AssociatedValue06:
-                {
-                    if (createOrReplace)
-                    {
-                        if (AssociatedValue06 == null)
-                        {
-                            if (replacement == null)
-                            {
-                                AssociatedValue06 = new PropertyState<SimaticAssociatedAlarmValue>(this);
-                            }
-                            else
-                            {
-                                AssociatedValue06 = (PropertyState<SimaticAssociatedAlarmValue>)replacement;
-                            }
-                        }
-                    }
-                    instance = AssociatedValue06;
-                    break;
-                }
-                case Quickstarts.SimpleEvents.BrowseNames.AssociatedValue07:
-                {
-                    if (createOrReplace)
-                    {
-                        if (AssociatedValue07 == null)
-                        {
-                            if (replacement == null)
-                            {
-                                AssociatedValue07 = new PropertyState<SimaticAssociatedAlarmValue>(this);
-                            }
-                            else
-                            {
-                                AssociatedValue07 = (PropertyState<SimaticAssociatedAlarmValue>)replacement;
-                            }
-                        }
-                    }
-                    instance = AssociatedValue07;
-                    break;
-                }
-                case Quickstarts.SimpleEvents.BrowseNames.AssociatedValue08:
-                {
-                    if (createOrReplace)
-                    {
-                        if (AssociatedValue08 == null)
-                        {
-                            if (replacement == null)
-                            {
-                                AssociatedValue08 = new PropertyState<SimaticAssociatedAlarmValue>(this);
-                            }
-                            else
-                            {
-                                AssociatedValue08 = (PropertyState<SimaticAssociatedAlarmValue>)replacement;
-                            }
-                        }
-                    }
-                    instance = AssociatedValue08;
-                    break;
-                }
-                case Quickstarts.SimpleEvents.BrowseNames.AssociatedValue09:
-                {
-                    if (createOrReplace)
-                    {
-                        if (AssociatedValue09 == null)
-                        {
-                            if (replacement == null)
-                            {
-                                AssociatedValue09 = new PropertyState<SimaticAssociatedAlarmValue>(this);
-                            }
-                            else
-                            {
-                                AssociatedValue09 = (PropertyState<SimaticAssociatedAlarmValue>)replacement;
-                            }
-                        }
-                    }
-                    instance = AssociatedValue09;
-                    break;
-                }
-                case Quickstarts.SimpleEvents.BrowseNames.AssociatedValue10:
-                {
-                    if (createOrReplace)
-                    {
-                        if (AssociatedValue10 == null)
-                        {
-                            if (replacement == null)
-                            {
-                                AssociatedValue10 = new PropertyState<SimaticAssociatedAlarmValue>(this);
-                            }
-                            else
-                            {
-                                AssociatedValue10 = (PropertyState<SimaticAssociatedAlarmValue>)replacement;
-                            }
-                        }
-                    }
-                    instance = AssociatedValue10;
-                    break;
-                }
+                //case Quickstarts.SimpleEvents.BrowseNames.AssociatedValue01:
+                //{
+                //    if (createOrReplace)
+                //    {
+                //        if (AssociatedValue01 == null)
+                //        {
+                //            if (replacement == null)
+                //            {
+                //                AssociatedValue01 = new PropertyState<SimaticAssociatedAlarmValue>(this);
+                //            }
+                //            else
+                //            {
+                //                AssociatedValue01 = (PropertyState<SimaticAssociatedAlarmValue>)replacement;
+                //            }
+                //        }
+                //    }
+                //    instance = AssociatedValue01;
+                //    break;
+                //}
+                //case Quickstarts.SimpleEvents.BrowseNames.AssociatedValue02:
+                //{
+                //    if (createOrReplace)
+                //    {
+                //        if (AssociatedValue02 == null)
+                //        {
+                //            if (replacement == null)
+                //            {
+                //                AssociatedValue02 = new PropertyState<SimaticAssociatedAlarmValue>(this);
+                //            }
+                //            else
+                //            {
+                //                AssociatedValue02 = (PropertyState<SimaticAssociatedAlarmValue>)replacement;
+                //            }
+                //        }
+                //    }
+                //    instance = AssociatedValue02;
+                //    break;
+                //}
+                //case Quickstarts.SimpleEvents.BrowseNames.AssociatedValue03:
+                //{
+                //    if (createOrReplace)
+                //    {
+                //        if (AssociatedValue03 == null)
+                //        {
+                //            if (replacement == null)
+                //            {
+                //                AssociatedValue03 = new PropertyState<SimaticAssociatedAlarmValue>(this);
+                //            }
+                //            else
+                //            {
+                //                AssociatedValue03 = (PropertyState<SimaticAssociatedAlarmValue>)replacement;
+                //            }
+                //        }
+                //    }
+                //    instance = AssociatedValue03;
+                //    break;
+                //}
+                //case Quickstarts.SimpleEvents.BrowseNames.AssociatedValue04:
+                //{
+                //    if (createOrReplace)
+                //    {
+                //        if (AssociatedValue04 == null)
+                //        {
+                //            if (replacement == null)
+                //            {
+                //                AssociatedValue04 = new PropertyState<SimaticAssociatedAlarmValue>(this);
+                //            }
+                //            else
+                //            {
+                //                AssociatedValue04 = (PropertyState<SimaticAssociatedAlarmValue>)replacement;
+                //            }
+                //        }
+                //    }
+                //    instance = AssociatedValue04;
+                //    break;
+                //}
+                //case Quickstarts.SimpleEvents.BrowseNames.AssociatedValue05:
+                //{
+                //    if (createOrReplace)
+                //    {
+                //        if (AssociatedValue05 == null)
+                //        {
+                //            if (replacement == null)
+                //            {
+                //                AssociatedValue05 = new PropertyState<SimaticAssociatedAlarmValue>(this);
+                //            }
+                //            else
+                //            {
+                //                AssociatedValue05 = (PropertyState<SimaticAssociatedAlarmValue>)replacement;
+                //            }
+                //        }
+                //    }
+                //    instance = AssociatedValue05;
+                //    break;
+                //}
+                //case Quickstarts.SimpleEvents.BrowseNames.AssociatedValue06:
+                //{
+                //    if (createOrReplace)
+                //    {
+                //        if (AssociatedValue06 == null)
+                //        {
+                //            if (replacement == null)
+                //            {
+                //                AssociatedValue06 = new PropertyState<SimaticAssociatedAlarmValue>(this);
+                //            }
+                //            else
+                //            {
+                //                AssociatedValue06 = (PropertyState<SimaticAssociatedAlarmValue>)replacement;
+                //            }
+                //        }
+                //    }
+                //    instance = AssociatedValue06;
+                //    break;
+                //}
+                //case Quickstarts.SimpleEvents.BrowseNames.AssociatedValue07:
+                //{
+                //    if (createOrReplace)
+                //    {
+                //        if (AssociatedValue07 == null)
+                //        {
+                //            if (replacement == null)
+                //            {
+                //                AssociatedValue07 = new PropertyState<SimaticAssociatedAlarmValue>(this);
+                //            }
+                //            else
+                //            {
+                //                AssociatedValue07 = (PropertyState<SimaticAssociatedAlarmValue>)replacement;
+                //            }
+                //        }
+                //    }
+                //    instance = AssociatedValue07;
+                //    break;
+                //}
+                //case Quickstarts.SimpleEvents.BrowseNames.AssociatedValue08:
+                //{
+                //    if (createOrReplace)
+                //    {
+                //        if (AssociatedValue08 == null)
+                //        {
+                //            if (replacement == null)
+                //            {
+                //                AssociatedValue08 = new PropertyState<SimaticAssociatedAlarmValue>(this);
+                //            }
+                //            else
+                //            {
+                //                AssociatedValue08 = (PropertyState<SimaticAssociatedAlarmValue>)replacement;
+                //            }
+                //        }
+                //    }
+                //    instance = AssociatedValue08;
+                //    break;
+                //}
+                //case Quickstarts.SimpleEvents.BrowseNames.AssociatedValue09:
+                //{
+                //    if (createOrReplace)
+                //    {
+                //        if (AssociatedValue09 == null)
+                //        {
+                //            if (replacement == null)
+                //            {
+                //                AssociatedValue09 = new PropertyState<SimaticAssociatedAlarmValue>(this);
+                //            }
+                //            else
+                //            {
+                //                AssociatedValue09 = (PropertyState<SimaticAssociatedAlarmValue>)replacement;
+                //            }
+                //        }
+                //    }
+                //    instance = AssociatedValue09;
+                //    break;
+                //}
+                //case Quickstarts.SimpleEvents.BrowseNames.AssociatedValue10:
+                //{
+                //    if (createOrReplace)
+                //    {
+                //        if (AssociatedValue10 == null)
+                //        {
+                //            if (replacement == null)
+                //            {
+                //                AssociatedValue10 = new PropertyState<SimaticAssociatedAlarmValue>(this);
+                //            }
+                //            else
+                //            {
+                //                AssociatedValue10 = (PropertyState<SimaticAssociatedAlarmValue>)replacement;
+                //            }
+                //        }
+                //    }
+                //    instance = AssociatedValue10;
+                //    break;
+                //}
                 case Quickstarts.SimpleEvents.BrowseNames.DisplayClass:
                 {
                     if (createOrReplace)
