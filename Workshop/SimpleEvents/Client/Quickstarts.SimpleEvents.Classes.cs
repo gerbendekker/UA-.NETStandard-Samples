@@ -1,55 +1,44 @@
-/* ========================================================================
- * Copyright (c) 2005-2021 The OPC Foundation, Inc. All rights reserved.
- *
- * OPC Foundation MIT License 1.00
- *
- * Permission is hereby granted, free of charge, to any person
- * obtaining a copy of this software and associated documentation
- * files (the "Software"), to deal in the Software without
- * restriction, including without limitation the rights to use,
- * copy, modify, merge, publish, distribute, sublicense, and/or sell
- * copies of the Software, and to permit persons to whom the
- * Software is furnished to do so, subject to the following
- * conditions:
- *
- * The above copyright notice and this permission notice shall be
- * included in all copies or substantial portions of the Software.
- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
- * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- * NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
- * HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
- * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
- * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
- * OTHER DEALINGS IN THE SOFTWARE.
- *
- * The complete license agreement can be found here:
- * http://opcfoundation.org/License/MIT/1.00/
- * ======================================================================*/
-
 using System;
 using System.Collections.Generic;
-using System.Text;
-using System.Xml;
-using System.Runtime.Serialization;
 using Opc.Ua;
 
 namespace Quickstarts.SimpleEvents
 {
-    #region SystemCycleStatusEventState Class
-    #if (!OPCUA_EXCLUDE_SystemCycleStatusEventState)
-    /// <summary>
-    /// Stores an instance of the SystemCycleStatusEventType ObjectType.
-    /// </summary>
-    /// <exclude />
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Opc.Ua.ModelCompiler", "1.0.0.0")]
-    public partial class SystemCycleStatusEventState : SystemEventState
+    public class SimaticAlarmConditionState : AlarmConditionState
     {
-        #region Constructors
+        #region Fields
+        private PropertyState<LocalizedText> _additionalText01;
+        private PropertyState<LocalizedText> _additionalText02;
+        private PropertyState<LocalizedText> _additionalText03;
+        private PropertyState<LocalizedText> _additionalText04;
+        private PropertyState<LocalizedText> _additionalText05;
+        private PropertyState<LocalizedText> _additionalText06;
+        private PropertyState<LocalizedText> _additionalText07;
+        private PropertyState<LocalizedText> _additionalText08;
+        private PropertyState<LocalizedText> _additionalText09;
+
+        private PropertyState<SimaticAssociatedAlarmValue> _associatedValue01;
+        private PropertyState<SimaticAssociatedAlarmValue> _associatedValue02;
+        private PropertyState<SimaticAssociatedAlarmValue> _associatedValue03;
+        private PropertyState<SimaticAssociatedAlarmValue> _associatedValue04;
+        private PropertyState<SimaticAssociatedAlarmValue> _associatedValue05;
+        private PropertyState<SimaticAssociatedAlarmValue> _associatedValue06;
+        private PropertyState<SimaticAssociatedAlarmValue> _associatedValue07;
+        private PropertyState<SimaticAssociatedAlarmValue> _associatedValue08;
+        private PropertyState<SimaticAssociatedAlarmValue> _associatedValue09;
+        private PropertyState<SimaticAssociatedAlarmValue> _associatedValue10;
+
+        private PropertyState<LocalizedText> _infoText;
+        private PropertyState<ushort> _id;
+        private PropertyState<ushort> _displayClass;
+        private PropertyState<ushort> _groupId;
+        private PropertyState<int> _producerId;
+        #endregion
+
         /// <summary>
         /// Initializes the type with its default attribute values.
         /// </summary>
-        public SystemCycleStatusEventState(NodeState parent) : base(parent)
+        public SimaticAlarmConditionState(NodeState parent) : base(parent)
         {
         }
 
@@ -58,95 +47,408 @@ namespace Quickstarts.SimpleEvents
         /// </summary>
         protected override NodeId GetDefaultTypeDefinitionId(NamespaceTable namespaceUris)
         {
-            return Opc.Ua.NodeId.Create(Quickstarts.SimpleEvents.ObjectTypes.SystemCycleStatusEventType, Quickstarts.SimpleEvents.Namespaces.SimpleEvents, namespaceUris);
+            return Opc.Ua.NodeId.Create(ObjectTypes.SimaticAlarmConditionType, Namespaces.SiemensEvents, namespaceUris);
         }
-
-        #if (!OPCUA_EXCLUDE_InitializationStrings)
-        /// <summary>
-        /// Initializes the instance.
-        /// </summary>
-        protected override void Initialize(ISystemContext context)
-        {
-            base.Initialize(context);
-            Initialize(context, InitializationString);
-            InitializeOptionalChildren(context);
-        }
-
-        /// <summary>
-        /// Initializes the instance with a node.
-        /// </summary>
-        protected override void Initialize(ISystemContext context, NodeState source)
-        {
-            InitializeOptionalChildren(context);
-            base.Initialize(context, source);
-        }
-
-        /// <summary>
-        /// Initializes the any option children defined for the instance.
-        /// </summary>
-        protected override void InitializeOptionalChildren(ISystemContext context)
-        {
-            base.InitializeOptionalChildren(context);
-        }
-
-        #region Initialization String
-        private const string InitializationString =
-           "AQAAADEAAABodHRwOi8vb3BjZm91bmRhdGlvbi5vcmcvUXVpY2tzdGFydHMvU2ltcGxlRXZlbnRz////" +
-           "/wRggAIBAAAAAQAiAAAAU3lzdGVtQ3ljbGVTdGF0dXNFdmVudFR5cGVJbnN0YW5jZQEB6wABAesA6wAA" +
-           "AP////8KAAAAFWCJCgIAAAAAAAcAAABFdmVudElkAQHsAAAuAETsAAAAAA//////AQH/////AAAAABVg" +
-           "iQoCAAAAAAAJAAAARXZlbnRUeXBlAQHtAAAuAETtAAAAABH/////AQH/////AAAAABVgiQoCAAAAAAAK" +
-           "AAAAU291cmNlTm9kZQEB7gAALgBE7gAAAAAR/////wEB/////wAAAAAVYIkKAgAAAAAACgAAAFNvdXJj" +
-           "ZU5hbWUBAe8AAC4ARO8AAAAADP////8BAf////8AAAAAFWCJCgIAAAAAAAQAAABUaW1lAQHwAAAuAETw" +
-           "AAAAAQAmAf////8BAf////8AAAAAFWCJCgIAAAAAAAsAAABSZWNlaXZlVGltZQEB8QAALgBE8QAAAAEA" +
-           "JgH/////AQH/////AAAAABVgiQoCAAAAAAAHAAAATWVzc2FnZQEB8wAALgBE8wAAAAAV/////wEB////" +
-           "/wAAAAAVYIkKAgAAAAAACAAAAFNldmVyaXR5AQH0AAAuAET0AAAAAAX/////AQH/////AAAAABVgiQoC" +
-           "AAAAAQAHAAAAQ3ljbGVJZAEB9QAALgBE9QAAAAAM/////wEB/////wAAAAAVYIkKAgAAAAEACwAAAEN1" +
-           "cnJlbnRTdGVwAQH2AAAuAET2AAAAAQG3AP////8BAf////8AAAAA";
-        #endregion
-        #endif
-        #endregion
 
         #region Public Properties
+
         /// <remarks />
-        public PropertyState<string> CycleId
+        public PropertyState<LocalizedText> AdditionalText01
         {
             get
             {
-                return m_cycleId;
+                return _additionalText01;
             }
 
             set
             {
-                if (!Object.ReferenceEquals(m_cycleId, value))
+                if (!Object.ReferenceEquals(_additionalText01, value))
                 {
                     ChangeMasks |= NodeStateChangeMasks.Children;
                 }
 
-                m_cycleId = value;
+                _additionalText01 = value;
             }
         }
 
-        /// <remarks />
-        public PropertyState<CycleStepDataType> CurrentStep
+        public PropertyState<LocalizedText> AdditionalText02
         {
             get
             {
-                return m_currentStep;
+                return _additionalText02;
             }
 
             set
             {
-                if (!Object.ReferenceEquals(m_currentStep, value))
+                if (!Object.ReferenceEquals(_additionalText02, value))
                 {
                     ChangeMasks |= NodeStateChangeMasks.Children;
                 }
 
-                m_currentStep = value;
+                _additionalText02 = value;
             }
         }
+
+        public PropertyState<LocalizedText> AdditionalText03
+        {
+            get
+            {
+                return _additionalText03;
+            }
+            set
+            {
+                if (!Object.ReferenceEquals(_additionalText03, value))
+                {
+                    ChangeMasks |= NodeStateChangeMasks.Children;
+                }
+                _additionalText03 = value;
+            }
+        }
+        public PropertyState<LocalizedText> AdditionalText04
+        {
+            get
+            {
+                return _additionalText04;
+            }
+            set
+            {
+                if (!Object.ReferenceEquals(_additionalText04, value))
+                {
+                    ChangeMasks |= NodeStateChangeMasks.Children;
+                }
+                _additionalText04 = value;
+            }
+        }
+        public PropertyState<LocalizedText> AdditionalText05
+        {
+            get
+            {
+                return _additionalText05;
+            }
+            set
+            {
+                if (!Object.ReferenceEquals(_additionalText05, value))
+                {
+                    ChangeMasks |= NodeStateChangeMasks.Children;
+                }
+                _additionalText05 = value;
+            }
+        }
+        public PropertyState<LocalizedText> AdditionalText06
+        {
+            get
+            {
+                return _additionalText06;
+            }
+            set
+            {
+                if (!Object.ReferenceEquals(_additionalText06, value))
+                {
+                    ChangeMasks |= NodeStateChangeMasks.Children;
+                }
+                _additionalText06 = value;
+            }
+        }
+        public PropertyState<LocalizedText> AdditionalText07
+        {
+            get
+            {
+                return _additionalText07;
+            }
+            set
+            {
+                if (!Object.ReferenceEquals(_additionalText07, value))
+                {
+                    ChangeMasks |= NodeStateChangeMasks.Children;
+                }
+                _additionalText07 = value;
+            }
+        }
+        public PropertyState<LocalizedText> AdditionalText08
+        {
+            get
+            {
+                return _additionalText08;
+            }
+            set
+            {
+                if (!Object.ReferenceEquals(_additionalText08, value))
+                {
+                    ChangeMasks |= NodeStateChangeMasks.Children;
+                }
+                _additionalText08 = value;
+            }
+        }
+        public PropertyState<LocalizedText> AdditionalText09
+        {
+            get
+            {
+                return _additionalText09;
+            }
+            set
+            {
+                if (!Object.ReferenceEquals(_additionalText09, value))
+                {
+                    ChangeMasks |= NodeStateChangeMasks.Children;
+                }
+                _additionalText09 = value;
+            }
+        }
+
+        public PropertyState<SimaticAssociatedAlarmValue> AssociatedValue01
+        {
+            get
+            {
+                return _associatedValue01;
+            }
+            set
+            {
+                if (!Object.ReferenceEquals(_associatedValue01, value))
+                {
+                    ChangeMasks |= NodeStateChangeMasks.Children;
+                }
+                _associatedValue01 = value;
+            }
+        }
+
+        public PropertyState<SimaticAssociatedAlarmValue> AssociatedValue02
+        {
+            get
+            {
+                return _associatedValue02;
+            }
+            set
+            {
+                if (!Object.ReferenceEquals(_associatedValue02, value))
+                {
+                    ChangeMasks |= NodeStateChangeMasks.Children;
+                }
+                _associatedValue02 = value;
+            }
+        }
+
+        public PropertyState<SimaticAssociatedAlarmValue> AssociatedValue03
+        {
+            get
+            {
+                return _associatedValue03;
+            }
+            set
+            {
+                if (!Object.ReferenceEquals(_associatedValue03, value))
+                {
+                    ChangeMasks |= NodeStateChangeMasks.Children;
+                }
+                _associatedValue03 = value;
+            }
+        }
+
+        public PropertyState<SimaticAssociatedAlarmValue> AssociatedValue04
+        {
+            get
+            {
+                return _associatedValue04;
+            }
+            set
+            {
+                if (!Object.ReferenceEquals(_associatedValue04, value))
+                {
+                    ChangeMasks |= NodeStateChangeMasks.Children;
+                }
+                _associatedValue04 = value;
+            }
+        }
+
+        public PropertyState<SimaticAssociatedAlarmValue> AssociatedValue05
+        {
+            get
+            {
+                return _associatedValue05;
+            }
+            set
+            {
+                if (!Object.ReferenceEquals(_associatedValue05, value))
+                {
+                    ChangeMasks |= NodeStateChangeMasks.Children;
+                }
+                _associatedValue05 = value;
+            }
+        }
+
+        public PropertyState<SimaticAssociatedAlarmValue> AssociatedValue06
+        {
+            get
+            {
+                return _associatedValue06;
+            }
+            set
+            {
+                if (!Object.ReferenceEquals(_associatedValue06, value))
+                {
+                    ChangeMasks |= NodeStateChangeMasks.Children;
+                }
+                _associatedValue06 = value;
+            }
+        }
+
+        public PropertyState<SimaticAssociatedAlarmValue> AssociatedValue07
+        {
+            get
+            {
+                return _associatedValue07;
+            }
+            set
+            {
+                if (!Object.ReferenceEquals(_associatedValue07, value))
+                {
+                    ChangeMasks |= NodeStateChangeMasks.Children;
+                }
+                _associatedValue07 = value;
+            }
+        }
+
+        public PropertyState<SimaticAssociatedAlarmValue> AssociatedValue08
+        {
+            get
+            {
+                return _associatedValue08;
+            }
+            set
+            {
+                if (!Object.ReferenceEquals(_associatedValue08, value))
+                {
+                    ChangeMasks |= NodeStateChangeMasks.Children;
+                }
+                _associatedValue08 = value;
+            }
+        }
+
+        public PropertyState<SimaticAssociatedAlarmValue> AssociatedValue09
+        {
+            get
+            {
+                return _associatedValue09;
+            }
+            set
+            {
+                if (!Object.ReferenceEquals(_associatedValue09, value))
+                {
+                    ChangeMasks |= NodeStateChangeMasks.Children;
+                }
+                _associatedValue09 = value;
+            }
+        }
+
+        public PropertyState<SimaticAssociatedAlarmValue> AssociatedValue10
+        {
+            get
+            {
+                return _associatedValue10;
+            }
+            set
+            {
+                if (!Object.ReferenceEquals(_associatedValue10, value))
+                {
+                    ChangeMasks |= NodeStateChangeMasks.Children;
+                }
+                _associatedValue10 = value;
+            }
+        }
+
+        public PropertyState<ushort> DisplayClass
+        {
+            get
+            {
+                return _displayClass;
+            }
+
+            set
+            {
+                if (!Object.ReferenceEquals(_displayClass, value))
+                {
+                    ChangeMasks |= NodeStateChangeMasks.Children;
+                }
+
+                _displayClass = value;
+            }
+        }
+
+        public PropertyState<ushort> GroupId
+        {
+            get
+            {
+                return _groupId;
+            }
+
+            set
+            {
+                if (!Object.ReferenceEquals(_groupId, value))
+                {
+                    ChangeMasks |= NodeStateChangeMasks.Children;
+                }
+
+                _groupId = value;
+            }
+        }
+
+        public PropertyState<ushort> Id
+        {
+            get
+            {
+                return _id;
+            }
+
+            set
+            {
+                if (!Object.ReferenceEquals(_id, value))
+                {
+                    ChangeMasks |= NodeStateChangeMasks.Children;
+                }
+
+                _id = value;
+            }
+        }
+
+        public PropertyState<LocalizedText> InfoText
+        {
+            get
+            {
+                return _infoText;
+            }
+
+            set
+            {
+                if (!Object.ReferenceEquals(_infoText, value))
+                {
+                    ChangeMasks |= NodeStateChangeMasks.Children;
+                }
+
+                _infoText = value;
+            }
+        }
+
+        public PropertyState<int> ProducerId
+        {
+            get
+            {
+                return _producerId;
+            }
+
+            set
+            {
+                if (!Object.ReferenceEquals(_producerId, value))
+                {
+                    ChangeMasks |= NodeStateChangeMasks.Children;
+                }
+
+                _producerId = value;
+            }
+        }
+
         #endregion
 
         #region Overridden Methods
+
         /// <summary>
         /// Populates a list with the children that belong to the node.
         /// </summary>
@@ -156,14 +458,101 @@ namespace Quickstarts.SimpleEvents
             ISystemContext context,
             IList<BaseInstanceState> children)
         {
-            if (m_cycleId != null)
+            if (_additionalText01 != null)
             {
-                children.Add(m_cycleId);
+                children.Add(_additionalText01);
             }
-
-            if (m_currentStep != null)
+            if (_additionalText02 != null)
             {
-                children.Add(m_currentStep);
+                children.Add(_additionalText02);
+            }
+            if (_additionalText03 != null)
+            {
+                children.Add(_additionalText03);
+            }
+            if (_additionalText04 != null)
+            {
+                children.Add(_additionalText04);
+            }
+            if (_additionalText05 != null)
+            {
+                children.Add(_additionalText05);
+            }
+            if (_additionalText06 != null)
+            {
+                children.Add(_additionalText06);
+            }
+            if (_additionalText07 != null)
+            {
+                children.Add(_additionalText07);
+            }
+            if (_additionalText08 != null)
+            {
+                children.Add(_additionalText08);
+            }
+            if (_additionalText09 != null)
+            {
+                children.Add(_additionalText09);
+            }
+            if (_associatedValue01 != null)
+            {
+                children.Add(_associatedValue01);
+            }
+            if (_associatedValue02 != null)
+            {
+                children.Add(_associatedValue02);
+            }
+            if (_associatedValue03 != null)
+            {
+                children.Add(_associatedValue03);
+            }
+            if (_associatedValue04 != null)
+            {
+                children.Add(_associatedValue04);
+            }
+            if (_associatedValue05 != null)
+            {
+                children.Add(_associatedValue05);
+            }
+            if (_associatedValue06 != null)
+            {
+                children.Add(_associatedValue06);
+            }
+            if (_associatedValue07 != null)
+            {
+                children.Add(_associatedValue07);
+            }
+            if (_associatedValue08 != null)
+            {
+                children.Add(_associatedValue08);
+            }
+            if (_associatedValue09 != null)
+            {
+                children.Add(_associatedValue09);
+            }
+            if (_associatedValue10 != null)
+            {
+                children.Add(_associatedValue10);
+            }
+            if (_displayClass != null)
+            {
+                children.Add(_displayClass);
+            }
+            if (_groupId != null)
+            {
+                children.Add(_groupId);
+            }
+            if (_id != null)
+            {
+                children.Add(_id);
+            }
+            if (_infoText != null)
+            {
+                children.Add(_infoText);
+            }
+            if (_producerId != null)
+            {
+                children.Add(_producerId);
             }
 
             base.GetChildren(context, children);
@@ -187,45 +576,465 @@ namespace Quickstarts.SimpleEvents
 
             switch (browseName.Name)
             {
-                case Quickstarts.SimpleEvents.BrowseNames.CycleId:
+                case Quickstarts.SimpleEvents.BrowseNames.AdditionalText01:
                 {
                     if (createOrReplace)
                     {
-                        if (CycleId == null)
+                        if (AdditionalText01 == null)
                         {
                             if (replacement == null)
                             {
-                                CycleId = new PropertyState<string>(this);
+                                AdditionalText01 = new PropertyState<LocalizedText>(this);
                             }
                             else
                             {
-                                CycleId = (PropertyState<string>)replacement;
+                                AdditionalText01 = (PropertyState<LocalizedText>)replacement;
                             }
                         }
                     }
 
-                    instance = CycleId;
+                    instance = AdditionalText01;
                     break;
                 }
-
-                case Quickstarts.SimpleEvents.BrowseNames.CurrentStep:
+                case Quickstarts.SimpleEvents.BrowseNames.AdditionalText02:
                 {
                     if (createOrReplace)
                     {
-                        if (CurrentStep == null)
+                        if (AdditionalText02 == null)
                         {
                             if (replacement == null)
                             {
-                                CurrentStep = new PropertyState<CycleStepDataType>(this);
+                                AdditionalText02 = new PropertyState<LocalizedText>(this);
                             }
                             else
                             {
-                                CurrentStep = (PropertyState<CycleStepDataType>)replacement;
+                                AdditionalText02 = (PropertyState<LocalizedText>)replacement;
                             }
                         }
                     }
 
-                    instance = CurrentStep;
+                    instance = AdditionalText02;
+                    break;
+                }
+                case Quickstarts.SimpleEvents.BrowseNames.AdditionalText03:
+                {
+                    if (createOrReplace)
+                    {
+                        if (AdditionalText03 == null)
+                        {
+                            if (replacement == null)
+                            {
+                                AdditionalText03 = new PropertyState<LocalizedText>(this);
+                            }
+                            else
+                            {
+                                AdditionalText03 = (PropertyState<LocalizedText>)replacement;
+                            }
+                        }
+                    }
+                    instance = AdditionalText03;
+                    break;
+                }
+                case Quickstarts.SimpleEvents.BrowseNames.AdditionalText04:
+                {
+                    if (createOrReplace)
+                    {
+                        if (AdditionalText04 == null)
+                        {
+                            if (replacement == null)
+                            {
+                                AdditionalText04 = new PropertyState<LocalizedText>(this);
+                            }
+                            else
+                            {
+                                AdditionalText04 = (PropertyState<LocalizedText>)replacement;
+                            }
+                        }
+                    }
+                    instance = AdditionalText04;
+                    break;
+                }
+                case Quickstarts.SimpleEvents.BrowseNames.AdditionalText05:
+                {
+                    if (createOrReplace)
+                    {
+                        if (AdditionalText05 == null)
+                        {
+                            if (replacement == null)
+                            {
+                                AdditionalText05 = new PropertyState<LocalizedText>(this);
+                            }
+                            else
+                            {
+                                AdditionalText05 = (PropertyState<LocalizedText>)replacement;
+                            }
+                        }
+                    }
+                    instance = AdditionalText05;
+                    break;
+                }
+                case Quickstarts.SimpleEvents.BrowseNames.AdditionalText06:
+                {
+                    if (createOrReplace)
+                    {
+                        if (AdditionalText06 == null)
+                        {
+                            if (replacement == null)
+                            {
+                                AdditionalText06 = new PropertyState<LocalizedText>(this);
+                            }
+                            else
+                            {
+                                AdditionalText06 = (PropertyState<LocalizedText>)replacement;
+                            }
+                        }
+                    }
+                    instance = AdditionalText06;
+                    break;
+                }
+                case Quickstarts.SimpleEvents.BrowseNames.AdditionalText07:
+                {
+                    if (createOrReplace)
+                    {
+                        if (AdditionalText07 == null)
+                        {
+                            if (replacement == null)
+                            {
+                                AdditionalText07 = new PropertyState<LocalizedText>(this);
+                            }
+                            else
+                            {
+                                AdditionalText07 = (PropertyState<LocalizedText>)replacement;
+                            }
+                        }
+                    }
+                    instance = AdditionalText07;
+                    break;
+                }
+                case Quickstarts.SimpleEvents.BrowseNames.AdditionalText08:
+                {
+                    if (createOrReplace)
+                    {
+                        if (AdditionalText08 == null)
+                        {
+                            if (replacement == null)
+                            {
+                                AdditionalText08 = new PropertyState<LocalizedText>(this);
+                            }
+                            else
+                            {
+                                AdditionalText08 = (PropertyState<LocalizedText>)replacement;
+                            }
+                        }
+                    }
+                    instance = AdditionalText08;
+                    break;
+                }
+                case Quickstarts.SimpleEvents.BrowseNames.AdditionalText09:
+                {
+                    if (createOrReplace)
+                    {
+                        if (AdditionalText09 == null)
+                        {
+                            if (replacement == null)
+                            {
+                                AdditionalText09 = new PropertyState<LocalizedText>(this);
+                            }
+                            else
+                            {
+                                AdditionalText09 = (PropertyState<LocalizedText>)replacement;
+                            }
+                        }
+                    }
+                    instance = AdditionalText09;
+                    break;
+                }
+                case Quickstarts.SimpleEvents.BrowseNames.AssociatedValue01:
+                {
+                    if (createOrReplace)
+                    {
+                        if (AssociatedValue01 == null)
+                        {
+                            if (replacement == null)
+                            {
+                                AssociatedValue01 = new PropertyState<SimaticAssociatedAlarmValue>(this);
+                            }
+                            else
+                            {
+                                AssociatedValue01 = (PropertyState<SimaticAssociatedAlarmValue>)replacement;
+                            }
+                        }
+                    }
+                    instance = AssociatedValue01;
+                    break;
+                }
+                case Quickstarts.SimpleEvents.BrowseNames.AssociatedValue02:
+                {
+                    if (createOrReplace)
+                    {
+                        if (AssociatedValue02 == null)
+                        {
+                            if (replacement == null)
+                            {
+                                AssociatedValue02 = new PropertyState<SimaticAssociatedAlarmValue>(this);
+                            }
+                            else
+                            {
+                                AssociatedValue02 = (PropertyState<SimaticAssociatedAlarmValue>)replacement;
+                            }
+                        }
+                    }
+                    instance = AssociatedValue02;
+                    break;
+                }
+                case Quickstarts.SimpleEvents.BrowseNames.AssociatedValue03:
+                {
+                    if (createOrReplace)
+                    {
+                        if (AssociatedValue03 == null)
+                        {
+                            if (replacement == null)
+                            {
+                                AssociatedValue03 = new PropertyState<SimaticAssociatedAlarmValue>(this);
+                            }
+                            else
+                            {
+                                AssociatedValue03 = (PropertyState<SimaticAssociatedAlarmValue>)replacement;
+                            }
+                        }
+                    }
+                    instance = AssociatedValue03;
+                    break;
+                }
+                case Quickstarts.SimpleEvents.BrowseNames.AssociatedValue04:
+                {
+                    if (createOrReplace)
+                    {
+                        if (AssociatedValue04 == null)
+                        {
+                            if (replacement == null)
+                            {
+                                AssociatedValue04 = new PropertyState<SimaticAssociatedAlarmValue>(this);
+                            }
+                            else
+                            {
+                                AssociatedValue04 = (PropertyState<SimaticAssociatedAlarmValue>)replacement;
+                            }
+                        }
+                    }
+                    instance = AssociatedValue04;
+                    break;
+                }
+                case Quickstarts.SimpleEvents.BrowseNames.AssociatedValue05:
+                {
+                    if (createOrReplace)
+                    {
+                        if (AssociatedValue05 == null)
+                        {
+                            if (replacement == null)
+                            {
+                                AssociatedValue05 = new PropertyState<SimaticAssociatedAlarmValue>(this);
+                            }
+                            else
+                            {
+                                AssociatedValue05 = (PropertyState<SimaticAssociatedAlarmValue>)replacement;
+                            }
+                        }
+                    }
+                    instance = AssociatedValue05;
+                    break;
+                }
+                case Quickstarts.SimpleEvents.BrowseNames.AssociatedValue06:
+                {
+                    if (createOrReplace)
+                    {
+                        if (AssociatedValue06 == null)
+                        {
+                            if (replacement == null)
+                            {
+                                AssociatedValue06 = new PropertyState<SimaticAssociatedAlarmValue>(this);
+                            }
+                            else
+                            {
+                                AssociatedValue06 = (PropertyState<SimaticAssociatedAlarmValue>)replacement;
+                            }
+                        }
+                    }
+                    instance = AssociatedValue06;
+                    break;
+                }
+                case Quickstarts.SimpleEvents.BrowseNames.AssociatedValue07:
+                {
+                    if (createOrReplace)
+                    {
+                        if (AssociatedValue07 == null)
+                        {
+                            if (replacement == null)
+                            {
+                                AssociatedValue07 = new PropertyState<SimaticAssociatedAlarmValue>(this);
+                            }
+                            else
+                            {
+                                AssociatedValue07 = (PropertyState<SimaticAssociatedAlarmValue>)replacement;
+                            }
+                        }
+                    }
+                    instance = AssociatedValue07;
+                    break;
+                }
+                case Quickstarts.SimpleEvents.BrowseNames.AssociatedValue08:
+                {
+                    if (createOrReplace)
+                    {
+                        if (AssociatedValue08 == null)
+                        {
+                            if (replacement == null)
+                            {
+                                AssociatedValue08 = new PropertyState<SimaticAssociatedAlarmValue>(this);
+                            }
+                            else
+                            {
+                                AssociatedValue08 = (PropertyState<SimaticAssociatedAlarmValue>)replacement;
+                            }
+                        }
+                    }
+                    instance = AssociatedValue08;
+                    break;
+                }
+                case Quickstarts.SimpleEvents.BrowseNames.AssociatedValue09:
+                {
+                    if (createOrReplace)
+                    {
+                        if (AssociatedValue09 == null)
+                        {
+                            if (replacement == null)
+                            {
+                                AssociatedValue09 = new PropertyState<SimaticAssociatedAlarmValue>(this);
+                            }
+                            else
+                            {
+                                AssociatedValue09 = (PropertyState<SimaticAssociatedAlarmValue>)replacement;
+                            }
+                        }
+                    }
+                    instance = AssociatedValue09;
+                    break;
+                }
+                case Quickstarts.SimpleEvents.BrowseNames.AssociatedValue10:
+                {
+                    if (createOrReplace)
+                    {
+                        if (AssociatedValue10 == null)
+                        {
+                            if (replacement == null)
+                            {
+                                AssociatedValue10 = new PropertyState<SimaticAssociatedAlarmValue>(this);
+                            }
+                            else
+                            {
+                                AssociatedValue10 = (PropertyState<SimaticAssociatedAlarmValue>)replacement;
+                            }
+                        }
+                    }
+                    instance = AssociatedValue10;
+                    break;
+                }
+                case Quickstarts.SimpleEvents.BrowseNames.DisplayClass:
+                {
+                    if (createOrReplace)
+                    {
+                        if (DisplayClass == null)
+                        {
+                            if (replacement == null)
+                            {
+                                DisplayClass = new PropertyState<ushort>(this);
+                            }
+                            else
+                            {
+                                DisplayClass = (PropertyState<ushort>)replacement;
+                            }
+                        }
+                    }
+
+                    instance = DisplayClass;
+                    break;
+                }
+                case Quickstarts.SimpleEvents.BrowseNames.GroupId:
+                {
+                    if (createOrReplace)
+                    {
+                        if (GroupId == null)
+                        {
+                            if (replacement == null)
+                            {
+                                GroupId = new PropertyState<ushort>(this);
+                            }
+                            else
+                            {
+                                GroupId = (PropertyState<ushort>)replacement;
+                            }
+                        }
+                    }
+                    instance = GroupId;
+                    break;
+                }
+                case Quickstarts.SimpleEvents.BrowseNames.Id:
+                {
+                    if (createOrReplace)
+                    {
+                        if (Id == null)
+                        {
+                            if (replacement == null)
+                            {
+                                Id = new PropertyState<ushort>(this);
+                            }
+                            else
+                            {
+                                Id = (PropertyState<ushort>)replacement;
+                            }
+                        }
+                    }
+
+                    instance = Id;
+                    break;
+                }
+                case Quickstarts.SimpleEvents.BrowseNames.InfoText:
+                {
+                    if (createOrReplace)
+                    {
+                        if (InfoText == null)
+                        {
+                            if (replacement == null)
+                            {
+                                InfoText = new PropertyState<LocalizedText>(this);
+                            }
+                            else
+                            {
+                                InfoText = (PropertyState<LocalizedText>)replacement;
+                            }
+                        }
+                    }
+
+                    instance = InfoText;
+                    break;
+                }
+                case Quickstarts.SimpleEvents.BrowseNames.ProducerId:
+                {
+                    if (createOrReplace)
+                    {
+                        if (ProducerId == null)
+                        {
+                            if (replacement == null)
+                            {
+                                ProducerId = new PropertyState<int>(this);
+                            }
+                            else
+                            {
+                                ProducerId = (PropertyState<int>)replacement;
+                            }
+                        }
+                    }
+                    instance = ProducerId;
                     break;
                 }
             }
@@ -237,427 +1046,7 @@ namespace Quickstarts.SimpleEvents
 
             return base.FindChild(context, browseName, createOrReplace, replacement);
         }
-        #endregion
 
-        #region Private Fields
-        private PropertyState<string> m_cycleId;
-        private PropertyState<CycleStepDataType> m_currentStep;
         #endregion
     }
-    #endif
-    #endregion
-
-    #region SystemCycleStartedEventState Class
-    #if (!OPCUA_EXCLUDE_SystemCycleStartedEventState)
-    /// <summary>
-    /// Stores an instance of the SystemCycleStartedEventType ObjectType.
-    /// </summary>
-    /// <exclude />
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Opc.Ua.ModelCompiler", "1.0.0.0")]
-    public partial class SystemCycleStartedEventState : SystemCycleStatusEventState
-    {
-        #region Constructors
-        /// <summary>
-        /// Initializes the type with its default attribute values.
-        /// </summary>
-        public SystemCycleStartedEventState(NodeState parent) : base(parent)
-        {
-        }
-
-        /// <summary>
-        /// Returns the id of the default type definition node for the instance.
-        /// </summary>
-        protected override NodeId GetDefaultTypeDefinitionId(NamespaceTable namespaceUris)
-        {
-            return Opc.Ua.NodeId.Create(Quickstarts.SimpleEvents.ObjectTypes.SystemCycleStartedEventType, Quickstarts.SimpleEvents.Namespaces.SimpleEvents, namespaceUris);
-        }
-
-        #if (!OPCUA_EXCLUDE_InitializationStrings)
-        /// <summary>
-        /// Initializes the instance.
-        /// </summary>
-        protected override void Initialize(ISystemContext context)
-        {
-            base.Initialize(context);
-            Initialize(context, InitializationString);
-            InitializeOptionalChildren(context);
-        }
-
-        /// <summary>
-        /// Initializes the instance with a node.
-        /// </summary>
-        protected override void Initialize(ISystemContext context, NodeState source)
-        {
-            InitializeOptionalChildren(context);
-            base.Initialize(context, source);
-        }
-
-        /// <summary>
-        /// Initializes the any option children defined for the instance.
-        /// </summary>
-        protected override void InitializeOptionalChildren(ISystemContext context)
-        {
-            base.InitializeOptionalChildren(context);
-        }
-
-        #region Initialization String
-        private const string InitializationString =
-           "AQAAADEAAABodHRwOi8vb3BjZm91bmRhdGlvbi5vcmcvUXVpY2tzdGFydHMvU2ltcGxlRXZlbnRz////" +
-           "/wRggAIBAAAAAQAjAAAAU3lzdGVtQ3ljbGVTdGFydGVkRXZlbnRUeXBlSW5zdGFuY2UBAbgAAQG4ALgA" +
-           "AAD/////CwAAABVgiQoCAAAAAAAHAAAARXZlbnRJZAEBuQAALgBEuQAAAAAP/////wEB/////wAAAAAV" +
-           "YIkKAgAAAAAACQAAAEV2ZW50VHlwZQEBugAALgBEugAAAAAR/////wEB/////wAAAAAVYIkKAgAAAAAA" +
-           "CgAAAFNvdXJjZU5vZGUBAbsAAC4ARLsAAAAAEf////8BAf////8AAAAAFWCJCgIAAAAAAAoAAABTb3Vy" +
-           "Y2VOYW1lAQG8AAAuAES8AAAAAAz/////AQH/////AAAAABVgiQoCAAAAAAAEAAAAVGltZQEBvQAALgBE" +
-           "vQAAAAEAJgH/////AQH/////AAAAABVgiQoCAAAAAAALAAAAUmVjZWl2ZVRpbWUBAb4AAC4ARL4AAAAB" +
-           "ACYB/////wEB/////wAAAAAVYIkKAgAAAAAABwAAAE1lc3NhZ2UBAcAAAC4ARMAAAAAAFf////8BAf//" +
-           "//8AAAAAFWCJCgIAAAAAAAgAAABTZXZlcml0eQEBwQAALgBEwQAAAAAF/////wEB/////wAAAAAVYIkK" +
-           "AgAAAAEABwAAAEN5Y2xlSWQBAcIAAC4ARMIAAAAADP////8BAf////8AAAAAFWCJCgIAAAABAAsAAABD" +
-           "dXJyZW50U3RlcAEB9wAALgBE9wAAAAEBtwD/////AQH/////AAAAABdgiQoCAAAAAQAFAAAAU3RlcHMB" +
-           "AcQAAC4ARMQAAAABAbcAAQAAAAEAAAAAAAAAAQH/////AAAAAA==";
-        #endregion
-        #endif
-        #endregion
-
-        #region Public Properties
-        /// <remarks />
-        public PropertyState<CycleStepDataType[]> Steps
-        {
-            get
-            {
-                return m_steps;
-            }
-
-            set
-            {
-                if (!Object.ReferenceEquals(m_steps, value))
-                {
-                    ChangeMasks |= NodeStateChangeMasks.Children;
-                }
-
-                m_steps = value;
-            }
-        }
-        #endregion
-
-        #region Overridden Methods
-        /// <summary>
-        /// Populates a list with the children that belong to the node.
-        /// </summary>
-        /// <param name="context">The context for the system being accessed.</param>
-        /// <param name="children">The list of children to populate.</param>
-        public override void GetChildren(
-            ISystemContext context,
-            IList<BaseInstanceState> children)
-        {
-            if (m_steps != null)
-            {
-                children.Add(m_steps);
-            }
-
-            base.GetChildren(context, children);
-        }
-
-        /// <summary>
-        /// Finds the child with the specified browse name.
-        /// </summary>
-        protected override BaseInstanceState FindChild(
-            ISystemContext context,
-            QualifiedName browseName,
-            bool createOrReplace,
-            BaseInstanceState replacement)
-        {
-            if (QualifiedName.IsNull(browseName))
-            {
-                return null;
-            }
-
-            BaseInstanceState instance = null;
-
-            switch (browseName.Name)
-            {
-                case Quickstarts.SimpleEvents.BrowseNames.Steps:
-                {
-                    if (createOrReplace)
-                    {
-                        if (Steps == null)
-                        {
-                            if (replacement == null)
-                            {
-                                Steps = new PropertyState<CycleStepDataType[]>(this);
-                            }
-                            else
-                            {
-                                Steps = (PropertyState<CycleStepDataType[]>)replacement;
-                            }
-                        }
-                    }
-
-                    instance = Steps;
-                    break;
-                }
-            }
-
-            if (instance != null)
-            {
-                return instance;
-            }
-
-            return base.FindChild(context, browseName, createOrReplace, replacement);
-        }
-        #endregion
-
-        #region Private Fields
-        private PropertyState<CycleStepDataType[]> m_steps;
-        #endregion
-    }
-    #endif
-    #endregion
-
-    #region SystemCycleAbortedEventState Class
-    #if (!OPCUA_EXCLUDE_SystemCycleAbortedEventState)
-    /// <summary>
-    /// Stores an instance of the SystemCycleAbortedEventType ObjectType.
-    /// </summary>
-    /// <exclude />
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Opc.Ua.ModelCompiler", "1.0.0.0")]
-    public partial class SystemCycleAbortedEventState : SystemCycleStatusEventState
-    {
-        #region Constructors
-        /// <summary>
-        /// Initializes the type with its default attribute values.
-        /// </summary>
-        public SystemCycleAbortedEventState(NodeState parent) : base(parent)
-        {
-        }
-
-        /// <summary>
-        /// Returns the id of the default type definition node for the instance.
-        /// </summary>
-        protected override NodeId GetDefaultTypeDefinitionId(NamespaceTable namespaceUris)
-        {
-            return Opc.Ua.NodeId.Create(Quickstarts.SimpleEvents.ObjectTypes.SystemCycleAbortedEventType, Quickstarts.SimpleEvents.Namespaces.SimpleEvents, namespaceUris);
-        }
-
-        #if (!OPCUA_EXCLUDE_InitializationStrings)
-        /// <summary>
-        /// Initializes the instance.
-        /// </summary>
-        protected override void Initialize(ISystemContext context)
-        {
-            base.Initialize(context);
-            Initialize(context, InitializationString);
-            InitializeOptionalChildren(context);
-        }
-
-        /// <summary>
-        /// Initializes the instance with a node.
-        /// </summary>
-        protected override void Initialize(ISystemContext context, NodeState source)
-        {
-            InitializeOptionalChildren(context);
-            base.Initialize(context, source);
-        }
-
-        /// <summary>
-        /// Initializes the any option children defined for the instance.
-        /// </summary>
-        protected override void InitializeOptionalChildren(ISystemContext context)
-        {
-            base.InitializeOptionalChildren(context);
-        }
-
-        #region Initialization String
-        private const string InitializationString =
-           "AQAAADEAAABodHRwOi8vb3BjZm91bmRhdGlvbi5vcmcvUXVpY2tzdGFydHMvU2ltcGxlRXZlbnRz////" +
-           "/wRggAIBAAAAAQAjAAAAU3lzdGVtQ3ljbGVBYm9ydGVkRXZlbnRUeXBlSW5zdGFuY2UBAcUAAQHFAMUA" +
-           "AAD/////CwAAABVgiQoCAAAAAAAHAAAARXZlbnRJZAEBxgAALgBExgAAAAAP/////wEB/////wAAAAAV" +
-           "YIkKAgAAAAAACQAAAEV2ZW50VHlwZQEBxwAALgBExwAAAAAR/////wEB/////wAAAAAVYIkKAgAAAAAA" +
-           "CgAAAFNvdXJjZU5vZGUBAcgAAC4ARMgAAAAAEf////8BAf////8AAAAAFWCJCgIAAAAAAAoAAABTb3Vy" +
-           "Y2VOYW1lAQHJAAAuAETJAAAAAAz/////AQH/////AAAAABVgiQoCAAAAAAAEAAAAVGltZQEBygAALgBE" +
-           "ygAAAAEAJgH/////AQH/////AAAAABVgiQoCAAAAAAALAAAAUmVjZWl2ZVRpbWUBAcsAAC4ARMsAAAAB" +
-           "ACYB/////wEB/////wAAAAAVYIkKAgAAAAAABwAAAE1lc3NhZ2UBAc0AAC4ARM0AAAAAFf////8BAf//" +
-           "//8AAAAAFWCJCgIAAAAAAAgAAABTZXZlcml0eQEBzgAALgBEzgAAAAAF/////wEB/////wAAAAAVYIkK" +
-           "AgAAAAEABwAAAEN5Y2xlSWQBAc8AAC4ARM8AAAAADP////8BAf////8AAAAAFWCJCgIAAAABAAsAAABD" +
-           "dXJyZW50U3RlcAEB+AAALgBE+AAAAAEBtwD/////AQH/////AAAAABVgiQoCAAAAAQAFAAAARXJyb3IB" +
-           "AfkAAC4ARPkAAAAAE/////8BAf////8AAAAA";
-        #endregion
-        #endif
-        #endregion
-
-        #region Public Properties
-        /// <remarks />
-        public PropertyState<StatusCode> Error
-        {
-            get
-            {
-                return m_error;
-            }
-
-            set
-            {
-                if (!Object.ReferenceEquals(m_error, value))
-                {
-                    ChangeMasks |= NodeStateChangeMasks.Children;
-                }
-
-                m_error = value;
-            }
-        }
-        #endregion
-
-        #region Overridden Methods
-        /// <summary>
-        /// Populates a list with the children that belong to the node.
-        /// </summary>
-        /// <param name="context">The context for the system being accessed.</param>
-        /// <param name="children">The list of children to populate.</param>
-        public override void GetChildren(
-            ISystemContext context,
-            IList<BaseInstanceState> children)
-        {
-            if (m_error != null)
-            {
-                children.Add(m_error);
-            }
-
-            base.GetChildren(context, children);
-        }
-
-        /// <summary>
-        /// Finds the child with the specified browse name.
-        /// </summary>
-        protected override BaseInstanceState FindChild(
-            ISystemContext context,
-            QualifiedName browseName,
-            bool createOrReplace,
-            BaseInstanceState replacement)
-        {
-            if (QualifiedName.IsNull(browseName))
-            {
-                return null;
-            }
-
-            BaseInstanceState instance = null;
-
-            switch (browseName.Name)
-            {
-                case Quickstarts.SimpleEvents.BrowseNames.Error:
-                {
-                    if (createOrReplace)
-                    {
-                        if (Error == null)
-                        {
-                            if (replacement == null)
-                            {
-                                Error = new PropertyState<StatusCode>(this);
-                            }
-                            else
-                            {
-                                Error = (PropertyState<StatusCode>)replacement;
-                            }
-                        }
-                    }
-
-                    instance = Error;
-                    break;
-                }
-            }
-
-            if (instance != null)
-            {
-                return instance;
-            }
-
-            return base.FindChild(context, browseName, createOrReplace, replacement);
-        }
-        #endregion
-
-        #region Private Fields
-        private PropertyState<StatusCode> m_error;
-        #endregion
-    }
-    #endif
-    #endregion
-
-    #region SystemCycleFinishedEventState Class
-    #if (!OPCUA_EXCLUDE_SystemCycleFinishedEventState)
-    /// <summary>
-    /// Stores an instance of the SystemCycleFinishedEventType ObjectType.
-    /// </summary>
-    /// <exclude />
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Opc.Ua.ModelCompiler", "1.0.0.0")]
-    public partial class SystemCycleFinishedEventState : SystemCycleStatusEventState
-    {
-        #region Constructors
-        /// <summary>
-        /// Initializes the type with its default attribute values.
-        /// </summary>
-        public SystemCycleFinishedEventState(NodeState parent) : base(parent)
-        {
-        }
-
-        /// <summary>
-        /// Returns the id of the default type definition node for the instance.
-        /// </summary>
-        protected override NodeId GetDefaultTypeDefinitionId(NamespaceTable namespaceUris)
-        {
-            return Opc.Ua.NodeId.Create(Quickstarts.SimpleEvents.ObjectTypes.SystemCycleFinishedEventType, Quickstarts.SimpleEvents.Namespaces.SimpleEvents, namespaceUris);
-        }
-
-        #if (!OPCUA_EXCLUDE_InitializationStrings)
-        /// <summary>
-        /// Initializes the instance.
-        /// </summary>
-        protected override void Initialize(ISystemContext context)
-        {
-            base.Initialize(context);
-            Initialize(context, InitializationString);
-            InitializeOptionalChildren(context);
-        }
-
-        /// <summary>
-        /// Initializes the instance with a node.
-        /// </summary>
-        protected override void Initialize(ISystemContext context, NodeState source)
-        {
-            InitializeOptionalChildren(context);
-            base.Initialize(context, source);
-        }
-
-        /// <summary>
-        /// Initializes the any option children defined for the instance.
-        /// </summary>
-        protected override void InitializeOptionalChildren(ISystemContext context)
-        {
-            base.InitializeOptionalChildren(context);
-        }
-
-        #region Initialization String
-        private const string InitializationString =
-           "AQAAADEAAABodHRwOi8vb3BjZm91bmRhdGlvbi5vcmcvUXVpY2tzdGFydHMvU2ltcGxlRXZlbnRz////" +
-           "/wRggAIBAAAAAQAkAAAAU3lzdGVtQ3ljbGVGaW5pc2hlZEV2ZW50VHlwZUluc3RhbmNlAQHSAAEB0gDS" +
-           "AAAA/////woAAAAVYIkKAgAAAAAABwAAAEV2ZW50SWQBAdMAAC4ARNMAAAAAD/////8BAf////8AAAAA" +
-           "FWCJCgIAAAAAAAkAAABFdmVudFR5cGUBAdQAAC4ARNQAAAAAEf////8BAf////8AAAAAFWCJCgIAAAAA" +
-           "AAoAAABTb3VyY2VOb2RlAQHVAAAuAETVAAAAABH/////AQH/////AAAAABVgiQoCAAAAAAAKAAAAU291" +
-           "cmNlTmFtZQEB1gAALgBE1gAAAAAM/////wEB/////wAAAAAVYIkKAgAAAAAABAAAAFRpbWUBAdcAAC4A" +
-           "RNcAAAABACYB/////wEB/////wAAAAAVYIkKAgAAAAAACwAAAFJlY2VpdmVUaW1lAQHYAAAuAETYAAAA" +
-           "AQAmAf////8BAf////8AAAAAFWCJCgIAAAAAAAcAAABNZXNzYWdlAQHaAAAuAETaAAAAABX/////AQH/" +
-           "////AAAAABVgiQoCAAAAAAAIAAAAU2V2ZXJpdHkBAdsAAC4ARNsAAAAABf////8BAf////8AAAAAFWCJ" +
-           "CgIAAAABAAcAAABDeWNsZUlkAQHcAAAuAETcAAAAAAz/////AQH/////AAAAABVgiQoCAAAAAQALAAAA" +
-           "Q3VycmVudFN0ZXABAfoAAC4ARPoAAAABAbcA/////wEB/////wAAAAA=";
-        #endregion
-        #endif
-        #endregion
-
-        #region Public Properties
-        #endregion
-
-        #region Overridden Methods
-        #endregion
-
-        #region Private Fields
-        #endregion
-    }
-    #endif
-    #endregion
 }

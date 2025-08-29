@@ -29,10 +29,7 @@
 
 using System;
 using System.Collections.Generic;
-using System.Drawing;
-using System.Security.Cryptography.X509Certificates;
 using System.Windows.Forms;
-using System.IO;
 using Opc.Ua;
 using Opc.Ua.Client;
 using Opc.Ua.Client.Controls;
@@ -64,7 +61,7 @@ namespace Quickstarts.SimpleEvents.Client
             this.Icon = ClientUtils.GetAppIcon();
 
             ConnectServerCTRL.Configuration = m_configuration = configuration;
-            ConnectServerCTRL.ServerUrl = "opc.tcp://localhost:62563/Quickstarts/SimpleEventsServer";
+            ConnectServerCTRL.ServerUrl = "opc.tcp://172.27.8.21:4840/ProgramAlarms";
             this.Text = m_configuration.ApplicationName;
         }
         #endregion
@@ -207,7 +204,7 @@ namespace Quickstarts.SimpleEvents.Client
             ConnectServerCTRL.Disconnect();
         }
         #endregion
-        
+
         #region Private Methods
         /// <summary>
         /// Creates the subscription.
@@ -231,13 +228,13 @@ namespace Quickstarts.SimpleEvents.Client
             // a table used to track event types.
             m_eventTypeMappings = new Dictionary<NodeId, NodeId>();
 
-            NodeId knownEventId = ExpandedNodeId.ToNodeId(ObjectTypeIds.SystemCycleStatusEventType, m_session.NamespaceUris);
+            NodeId knownEventId = ExpandedNodeId.ToNodeId(ObjectTypeIds.SimaticAlarmConditionType, m_session.NamespaceUris);
 
             m_knownEventTypes = new Dictionary<NodeId, Type>();
-            m_knownEventTypes.Add(knownEventId, typeof(SystemCycleStatusEventState));
-            
+            m_knownEventTypes.Add(knownEventId, typeof(SimaticAlarmConditionState));
+
             TypeDeclaration type = new TypeDeclaration();
-            type.NodeId = ExpandedNodeId.ToNodeId(ObjectTypeIds.SystemCycleStatusEventType, m_session.NamespaceUris);
+            type.NodeId = ExpandedNodeId.ToNodeId(ObjectTypeIds.SimaticAlarmConditionType, m_session.NamespaceUris);
             type.Declarations = ClientUtils.CollectInstanceDeclarationsForType(m_session, type.NodeId);
 
             // the filter to use.
@@ -309,24 +306,81 @@ namespace Quickstarts.SimpleEvents.Client
                 }
 
                 // construct the audit object.
-                SystemCycleStatusEventState status = ClientUtils.ConstructEvent(
+                SimaticAlarmConditionState status = ClientUtils.ConstructEvent(
                     m_session,
                     monitoredItem,
                     notification,
                     m_knownEventTypes,
-                    m_eventTypeMappings) as SystemCycleStatusEventState;
+                    m_eventTypeMappings) as SimaticAlarmConditionState;
 
                 if (e == null)
                 {
                     return;
                 }
 
+                var viewAll = new {
+                    // BaseEventType
+                    EventId = status.EventId?.Value,
+                    EventType = status.EventType?.Value,
+                    LocalTime = status.LocalTime?.Value,
+                    Message = status.Message?.Value,
+                    ReceiveTime = status.ReceiveTime?.Value,
+                    Severity = status.Severity?.Value,
+                    SourceName = status.SourceName?.Value,
+                    SourceNode = status.SourceNode?.Value,
+                    Time = status.Time?.Value,
+                    // ConditionType
+                    BranchId = status.BranchId?.Value,
+                    ClientUserId = status.ClientUserId?.Value,
+                    ConditionClassId = status.ConditionClassId?.Value,
+                    ConditionClassName = status.ConditionClassName?.Value,
+                    ConditionName = status.ConditionName?.Value,
+                    ConditionSubClassId = status.ConditionSubClassId?.Value,
+                    ConditionSubClassName = status.ConditionSubClassName?.Value,
+                    Retain = status.Retain?.Value,
+                    // AcknowledgeableConditionType
+                    AckedState = status.AckedState?.Value,
+                    // AlarmConditionType
+                    ActiveState = status.ActiveState?.Value.Text,
+                    AudibleEnabled = status.AudibleEnabled?.Value,
+                    InputNode = status.InputNode?.Value,
+                    MaxTimeShelved = status.MaxTimeShelved?.Value,
+                    OffDelay = status.OffDelay?.Value,
+                    OnDelay = status.OnDelay?.Value,
+                    ReAlarmTime = status.ReAlarmTime?.Value,
+                    SuppressedOrShelved = status.SuppressedOrShelved?.Value,
+                    // SimaticAlarmConditionType
+                    AdditionalText01 = status.AdditionalText01?.Value.Text,
+                    AdditionalText02 = status.AdditionalText02?.Value.Text,
+                    AdditionalText03 = status.AdditionalText03?.Value.Text,
+                    AdditionalText04 = status.AdditionalText04?.Value.Text,
+                    AdditionalText05 = status.AdditionalText05?.Value.Text,
+                    AdditionalText06 = status.AdditionalText06?.Value.Text,
+                    AdditionalText07 = status.AdditionalText07?.Value.Text,
+                    AdditionalText08 = status.AdditionalText08?.Value.Text,
+                    AdditionalText09 = status.AdditionalText09?.Value.Text,
+                    AdditionalValue01 = notification.EventFields[104].Value,
+                    AdditionalValue02 = notification.EventFields[105].Value,
+                    AdditionalValue03 = notification.EventFields[106].Value,
+                    AdditionalValue04 = notification.EventFields[107].Value,
+                    AdditionalValue05 = notification.EventFields[108].Value,
+                    AdditionalValue06 = notification.EventFields[109].Value,
+                    AdditionalValue07 = notification.EventFields[110].Value,
+                    AdditionalValue08 = notification.EventFields[111].Value,
+                    AdditionalValue09 = notification.EventFields[112].Value,
+                    DisplayClass = status.DisplayClass?.Value,
+                    GroupId = status.GroupId?.Value,
+                    Id = status.Id?.Value,
+                    InfoText = status.InfoText?.Value,
+                    ProducerId = status.ProducerId?.Value,
+                };
+
                 ListViewItem item = new ListViewItem(String.Empty);
 
                 item.SubItems.Add(String.Empty); // Source
                 item.SubItems.Add(String.Empty); // Type
-                item.SubItems.Add(String.Empty); // CycleId
-                item.SubItems.Add(String.Empty); // Step
+                item.SubItems.Add(String.Empty); // ID
+                item.SubItems.Add(String.Empty); // InfoText
                 item.SubItems.Add(String.Empty); // Time
                 item.SubItems.Add(String.Empty); // Message
 
@@ -353,20 +407,20 @@ namespace Quickstarts.SimpleEvents.Client
                     item.SubItems[1].Text = null;
                 }
 
-                // CycleId
-                if (status.CycleId != null)
+                // ID
+                if (status.Id != null)
                 {
-                    item.SubItems[2].Text = Utils.Format("{0}", status.CycleId.Value);
+                    item.SubItems[2].Text = Utils.Format("{0}", status.Id.Value);
                 }
                 else
                 {
                     item.SubItems[2].Text = null;
                 }
 
-                // Step
-                if (status.CurrentStep != null && status.CurrentStep.Value != null)
+                // InfoText
+                if (status.InfoText != null && status.InfoText.Value != null)
                 {
-                    item.SubItems[3].Text = Utils.Format("{0}", status.CurrentStep.Value.Name);
+                    item.SubItems[3].Text = Utils.Format("{0}", status.InfoText.Value);
                 }
                 else
                 {
